@@ -1,35 +1,66 @@
-# Superstore Sales Dashboard & 15-Day Forecast
+# Superstore Sales Dashboard and Forecast
 
-Power BI project analyzing retail sales performance and forecasting short-term demand for a superstore chain.
+**Which regions, segments and shipping modes drive revenue, and what will the next two weeks look like?**
 
-## Objective
-Turn raw order-level retail data into a decision-ready dashboard: identify which regions, categories, and channels drive revenue and profit, and forecast near-term sales volume to support inventory and staffing decisions.
+An interactive Power BI report on retail sales for 2019–2020, with a 15-day sales forecast.
+
+![Sales dashboard](Analytics%20Dashboard/Data%20Dashboard.jpg)
+
+![Forecast dashboard](Analytics%20Dashboard/Forecast%20Dashboard.jpg)
+
+## Business question
+
+Where does a retailer earn its revenue and profit, and how does it vary by region, customer segment, shipping mode and month?
+
+## Dataset
+
+- **Source:** Superstore sales dataset (`Resources/SuperStore_Sales_Dataset.csv`)
+- **Size:** 5,901 order lines, 3,003 orders, 2019–2020
+- **Headline numbers:** $1.57M sales, $175K profit, 22K units sold, average shipping time 4 days
+
+## Key findings
+
+- **West (33%) and East (29%) generate 62% of sales.** South is the smallest region at 16%.
+- **Standard Class is the dominant shipping mode**, at about 58% of sales.
+- **Customers:** Consumers are 48% of sales, Corporate 33%, Home Office 19%.
+- **Payment:** Cash on delivery is the most used mode (43%), ahead of online (35%) and cards (22%).
+- **Trend:** monthly sales and profit climb through late 2020.
 
 ## Tools
-Power BI (data modeling, DAX, time-series forecasting)
 
-## What's in the dashboard
+Power BI (data model, DAX measures, forecasting).
 
-**Overview page**
-- Headline KPIs: 22K orders, $1.6M sales, $175K profit, 4 avg. ship days
-- Sales by Region (donut): West 33%, East 29%, Central 22%, South 16%
-- Sales by Payment Mode: COD 43%, Online 35%, Cards 22%
-- Sales by Segment: Consumer 48%, Corporate 33%, Home Office 19%
-- Sales & Profit by Month, filterable by year (2019 vs 2020)
-- Sales by Ship Mode: Standard Class ($0.33M) far ahead of Second Class, First Class, and Same Day
-- Sales by Category/Sub-Category: Technology, Furniture, and Office Supplies roughly even at the category level; Phones, Chairs, and Binders lead sub-categories
-- Profit and Sales by State, plotted on a map (California, New York, and Texas are the top three states by sales)
+## Approach
 
-**Forecast page**
-- Daily total sales volume plotted from Jan 2019 to Jan 2021 to expose seasonality and spikes
-- A 15-day forward forecast with confidence interval band, projecting a range that peaked near 10.6K and settled around 3.0K by the forecast horizon
-- Sales-by-category breakdown reused alongside the forecast for context
+1. Prepared the data and built the Power BI data model.
+2. Wrote DAX measures for the KPIs (sales, profit, units, shipping time).
+3. Built the dashboard pages with region, segment and category filters.
+4. Added a 15-day sales forecast.
 
-## Key takeaways
-- The West and East regions together account for roughly 62% of sales — a natural starting point for any region-targeted campaign
-- Standard Class shipping dominates order volume, which matters for warehouse/logistics planning
-- The daily sales series is highly volatile day-to-day but has a clear step-up in late 2020, which the forecast model had to account for rather than smoothing away
+<!-- Replace these four steps with exactly what you did, so you can explain each one in an interview. -->
 
-## Files
-- `superstore_dashboard.pbix` — main dashboard
-- Screenshots included in this folder
+## Repository structure
+
+```
+Analytics Dashboard/
+  Data Dashboard.jpg
+  Forecast Dashboard.jpg
+  Dashboard/Dashboard (PSDA).pbix     open in Power BI Desktop
+  Dashboard/Dashboard (PSDA).pdf      static export
+Resources/
+  SuperStore_Sales_Dataset.csv
+```
+
+## Limitations
+
+The forecast covers only 15 days and uses two years of history, so treat it as a short-term guide, not a plan.
+
+## Author
+
+Gyan Prakash Patra · [LinkedIn](https://www.linkedin.com/in/gyan-prakash-patra-037671141/) · patra.gyanprakash@gmail.com
+
+<!--
+BEFORE PUBLISHING, fix these in the dashboard and re-export the screenshot:
+1. The "Orders" card shows 22K, but that is the total quantity (units). There are 3,003 unique orders. Rename the card "Units sold" or use DISTINCTCOUNT of Order ID.
+2. The Ship Mode and Category charts appear to show 2019 only ($0.55M total instead of $1.57M). Clear the year filter, or label them "2019".
+-->
